@@ -46,13 +46,13 @@ public class UserService {
     }
 
     public String modify(int idUser, EntityUser user) {
-        userList =
-        userList.stream().map(item->item.id() == user.id() ? user : item).toList();
+        userList = new ArrayList<>(
+                userList.stream().map(item -> item.id() == user.id() ? user : item).toList()
+        );
         return "Modificado con éxito el ID: " + idUser;
     }
     public String delete(int idUser) {
-        userList =
-        userList.stream().map(item->item.id() == idUser ? null : item).toList();
+        userList.removeIf(item -> item.id() == idUser);
         return "Eliminado con éxito el ID: " + idUser;
     }
 }
