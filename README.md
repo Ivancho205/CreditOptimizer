@@ -2,7 +2,7 @@
 ![CreditOptimizer Lower Page](assets/lower_page_image.png)
 
 # CreditOptimizer
-CreditOptimizerIUPB
+CreditOptimizerIUPB — Smart Credit &amp; Financial Assistant.
 
 ## Technological Stack
 
@@ -12,14 +12,43 @@ CreditOptimizerIUPB
 - **API Documentation:** SpringDoc OpenAPI (`springdoc-openapi-starter-webmvc-ui` 2.7.0)
 - **Build Tool:** Maven (with Maven Wrapper)
 
-### Frontend
+### Frontend & AI
 - **Framework:** Vue 3 (`^3.5.45`) with Composition API
 - **Language:** TypeScript (`~6.0.0`)
 - **Build Tool:** Vite (`^8.2.2`)
-- **Routing:** Vue Router (`^5.3.1`)
+- **Routing:** Vue Router (`^5.3.1`) with auth/guest route guards
 - **Styling:** Tailwind CSS (`^4.3.5`)
 - **HTTP Client:** Axios (`^1.21.1`)
+- **LLM Integration:** Hugging Face Inference API (`https://router.huggingface.co/v1/chat/completions`, default model `Qwen/Qwen2.5-7B-Instruct`)
 - **Code Formatting:** Prettier
+
+---
+
+## Visual Style
+- **Color Palette:** Deep emerald green backgrounds paired with metallic gold accents (`#D4AF37`, `#F7DC6F`).
+- **Shapes:** Radial/circular elements (`rounded-3xl`, `rounded-full`) across cards, buttons, inputs, and avatars.
+- **Shiny Effects:** Credit-card-inspired `.shiny-card` surfaces with diagonal metallic sheen on hover and gradient gold buttons (`.btn-gold`).
+
+---
+
+## Frontend Views & Navigation
+
+### Public Views (Logged Out)
+- **`/` (`HomeView.vue`):** Main landing page explaining CreditOptimizer with a gold-tier card preview.
+- **`/login` (`LoginView.vue`):** User sign-in form.
+- **`/register` (`RegisterView.vue`):** New account registration form.
+
+### Authenticated Views (Logged In)
+- **`/profile` (`ProfileView.vue`):** User profile card with member details and logout.
+- **`/chats` (`ChatsView.vue`):** Chats storage where users can create, browse, and delete conversations.
+- **`/chats/:id` (`ChatDetailView.vue`):** Individual chat view with persistent message history and live Hugging Face LLM replies (with graceful fallback if `VITE_HF_TOKEN` is not configured).
+
+### Hugging Face Setup
+In `develop/frontend_creditoptimizer/`, copy `.env.example` to `.env` and set your Hugging Face token:
+```env
+VITE_HF_TOKEN=hf_your_token_here
+VITE_HF_MODEL=Qwen/Qwen2.5-7B-Instruct
+```
 
 ---
 
@@ -66,7 +95,7 @@ CreditOptimizer/
 ├── assets/                                 # Project images
 │   ├── upper_page_image.png
 │   └── lower_page_image.png
-└── Desarrollo/
+└── develop/
     ├── backend_creditoptimizer/            # Spring Boot Backend
     │   ├── pom.xml
     │   └── src/main/java/com/creditoptimizer/backend_creditoptimizer/
@@ -93,16 +122,19 @@ CreditOptimizer/
     │           ├── SuggestionController.java
     │           └── UserController.java
     └── frontend_creditoptimizer/           # Vue 3 + TypeScript Frontend
+        ├── .env.example                    # Hugging Face env template
         ├── package.json
         ├── vite.config.ts
         └── src/
             ├── components/                 # Reusable UI components
             │   └── ApiStatus.vue           # Backend status check (GET /)
             ├── composables/                # State and business logic (Composition API)
+            │   ├── useAuth.ts              # Auth session state
+            │   ├── useChatStore.ts         # Per-user chat storage & HF LLM integration
             │   ├── useChats.ts
             │   ├── useSuggestions.ts
             │   └── useUsers.ts
-            ├── router/                     # Vue Router configuration
+            ├── router/                     # Vue Router configuration & guards
             │   └── index.ts
             ├── services/                   # Axios configuration and HTTP calls
             │   ├── apiClient.ts
@@ -112,8 +144,14 @@ CreditOptimizer/
             ├── types/                      # TypeScript interfaces
             │   └── index.ts
             ├── views/                      # Main views (Pages)
+            │   ├── HomeView.vue
+            │   ├── LoginView.vue
+            │   ├── RegisterView.vue
+            │   ├── ProfileView.vue
+            │   ├── ChatsView.vue
+            │   ├── ChatDetailView.vue
             │   └── usersView.vue
-            ├── App.vue                     # Root component
-            ├── index.css                   # Global styles
+            ├── App.vue                     # Root component & navigation bar
+            ├── index.css                   # Golden-emerald theme & shiny card effects
             └── main.ts                     # Application entry point
 ```
