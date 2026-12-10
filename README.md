@@ -1,8 +1,17 @@
-![CreditOptimizer Upper Page](assets/upper_page_image.png)
-![CreditOptimizer Lower Page](assets/lower_page_image.png)
-
 # CreditOptimizer
 CreditOptimizerIUPB — Smart Credit &amp; Financial Assistant.
+
+## App Gallery
+
+### Public Views (Logged Out)
+| Main Page | Log In | Register |
+| :---: | :---: | :---: |
+| ![Main Page](assets/main_page.png) | ![Log In](assets/log_in.png) | ![Register](assets/register.png) |
+
+### Authenticated Views (Logged In)
+| Profile | Chats Storage | Specific Chat |
+| :---: | :---: | :---: |
+| ![Profile](assets/profile.png) | ![Chats Storage](assets/chats.png) | ![Specific Chat](assets/specific_chat.png) |
 
 ## Technological Stack
 
@@ -92,9 +101,13 @@ VITE_HF_MODEL=Qwen/Qwen2.5-7B-Instruct
 
 ```text
 CreditOptimizer/
-├── assets/                                 # Project images
-│   ├── upper_page_image.png
-│   └── lower_page_image.png
+├── assets/                                 # App screenshots
+│   ├── main_page.png
+│   ├── log_in.png
+│   ├── register.png
+│   ├── profile.png
+│   ├── chats.png
+│   └── specific_chat.png
 └── develop/
     ├── backend_creditoptimizer/            # Spring Boot Backend
     │   ├── pom.xml
